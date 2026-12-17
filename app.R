@@ -4,7 +4,8 @@ library(mlr3)
 library(mlr3pipelines)
 library(mlr3torch)
 library(torch)
-
+library(mlr3learners)
+library(ranger)
 spam_pipeline <- readRDS("final_spam_pipeline.rds")
 if (inherits(spam_pipeline, "Learner") && !is.null(spam_pipeline$unmarshal)) {
   try(spam_pipeline$unmarshal(), silent = TRUE)
